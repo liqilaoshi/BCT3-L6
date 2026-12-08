@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商务汉语对话练习平台 - 简历被谁拿走了 (对话 2)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pinkcustom: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .pulse-recording {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-pinkcustom-500 flex items-center justify-center text-white font-bold text-xl shadow-md">
+                        商
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900 leading-tight">商务汉语对话练习平台</h1>
+                        <p class="text-xs text-slate-500">Business Chinese Learning Platform · 第6课 对话 2</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex space-x-1 sm:space-x-2">
+                    <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 text-brand-600 bg-brand-50">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>1. 场景导读</span>
+                    </button>
+                    <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                        <i class="fa-solid fa-clipboard-question"></i>
+                        <span>2. 听力理解</span>
+                    </button>
+                    <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                        <i class="fa-solid fa-comments"></i>
+                        <span>3. 对话生词</span>
+                    </button>
+                    <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                        <span>4. 语音练习</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Mobile Step Bar -->
+        <div class="md:hidden flex border-t border-slate-100 bg-slate-50 divide-x divide-slate-200 text-xs text-center font-medium">
+            <button onclick="switchTab(1)" id="mob-tab-1" class="flex-1 py-2 text-brand-600 bg-white font-semibold">1.导读</button>
+            <button onclick="switchTab(2)" id="mob-tab-2" class="flex-1 py-2 text-slate-600">2.听力</button>
+            <button onclick="switchTab(3)" id="mob-tab-3" class="flex-1 py-2 text-slate-600">3.对话</button>
+            <button onclick="switchTab(4)" id="mob-tab-4" class="flex-1 py-2 text-slate-600">4.发音</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- PAGE 1: 场景导读 -->
+        <section id="page-1" class="page-content block space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="md:flex items-stretch">
+                    <div class="md:w-1/2 relative bg-slate-100 min-h-[280px] sm:min-h-[350px] flex items-center justify-center">
+                        <img src="https://iili.io/ozKdCL7.md.png" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=Office+Printer+Borrowing'" alt="借用打印机场景" class="w-full h-full object-cover">
+                        <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full flex items-center space-x-1.5">
+                            <i class="fa-solid fa-location-dot text-pinkcustom-400"></i>
+                            <span>场景：公司办公区 / 跨部门借用设备</span>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-6 md:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center space-x-2 bg-brand-50 text-brand-700 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>第6课 简历被谁拿走了 · 对话 2</span>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-3">商务对话导读与整体听力</h2>
+                            <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                                在本篇对话中，广告部的小文联系小高，说明自己部门的打印机用坏了，想借用一下小高所在部门的打印机。请先点击下方的音频播放器完整听一遍对话内容，体会办公协作中的礼貌用语及“让”字被动句的表达。
+                            </p>
+
+                            <!-- Characters Intro Cards -->
+                            <div class="grid grid-cols-2 gap-3 mb-6">
+                                <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                    <img src="https://iili.io/ozf9kla.md.png" onerror="this.src='https://placehold.co/100x100/3b82f6/ffffff?text=Xiao+Wen'" class="w-12 h-12 rounded-full border-2 border-brand-500 object-cover" alt="小文">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-900">小文</h4>
+                                        <p class="text-xs text-slate-500">广告部 · Xiao Wen</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                    <img src="https://iili.io/ozHwtdF.md.png" onerror="this.src='https://placehold.co/100x100/ec4899/ffffff?text=Xiao+Gao'" class="w-12 h-12 rounded-full border-2 border-pinkcustom-500 object-cover" alt="小高">
+                                    <div>
+                                        <h4 class="font-bold text-sm text-slate-900">小高</h4>
+                                        <p class="text-xs text-slate-500">Xiao Gao</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audio Player Card -->
+                        <div class="bg-gradient-to-r from-slate-900 to-slate-800 p-4 rounded-xl text-white shadow-md">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-slate-300 flex items-center space-x-1.5">
+                                    <i class="fa-solid fa-headphones text-brand-500"></i>
+                                    <span>完整对话录音 (Full Audio)</span>
+                                </span>
+                                <span class="text-[10px] text-slate-400">Lesson 6 · Dialogue 2</span>
+                            </div>
+                            <audio id="full-audio" class="w-full h-10 rounded" controls>
+                                <source src="https://liqilaoshi.github.io/BCT3-L6/Dialogue2.mp3" type="audio/mpeg">
+                                您的浏览器不支持音频播放。
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button Footer -->
+            <div class="flex justify-end">
+                <button onclick="switchTab(2)" class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-3 rounded-xl shadow-lg shadow-brand-500/20 flex items-center space-x-2 transition-all duration-200 transform hover:-translate-y-0.5">
+                    <span>开始听力理解测试</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 2: 听力理解 -->
+        <section id="page-2" class="page-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-4 mb-6 gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2">
+                            <i class="fa-solid fa-circle-question text-brand-600"></i>
+                            <span>听力理解测试 (Listening Comprehension)</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">请根据刚才听到的对话内容回答下列 3 个问题。</p>
+                    </div>
+                    <!-- Quick Replay Audio Button -->
+                    <button onclick="playFullAudio()" class="px-3 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg flex items-center space-x-1.5 transition">
+                        <i class="fa-solid fa-volume-high text-brand-600"></i>
+                        <span>重听完整录音</span>
+                    </button>
+                </div>
+
+                <!-- Questions List -->
+                <div class="space-y-8">
+                    <!-- Question 1 -->
+                    <div class="quiz-item border border-slate-100 bg-slate-50/50 p-5 rounded-xl">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 flex items-start space-x-2">
+                            <span class="bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5">1</span>
+                            <span>小文是哪个部门的？</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-8">
+                            <button onclick="checkAnswer(1, 'A', false, this)" class="q1-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">A. 人事部</button>
+                            <button onclick="checkAnswer(1, 'B', true, this)" class="q1-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">B. 广告部</button>
+                            <button onclick="checkAnswer(1, 'C', false, this)" class="q1-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">C. 财务部</button>
+                            <button onclick="checkAnswer(1, 'D', false, this)" class="q1-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">D. 销售部</button>
+                        </div>
+                        <div id="q1-feedback" class="mt-3 pl-8 hidden"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-item border border-slate-100 bg-slate-50/50 p-5 rounded-xl">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 flex items-start space-x-2">
+                            <span class="bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5">2</span>
+                            <span>小文找小高有什么事？</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-8">
+                            <button onclick="checkAnswer(2, 'A', false, this)" class="q2-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">A. 讨论设计方案的问题</button>
+                            <button onclick="checkAnswer(2, 'B', false, this)" class="q2-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">B. 借用会议室开会</button>
+                            <button onclick="checkAnswer(2, 'C', true, this)" class="q2-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">C. 借用一下小高部门的打印机</button>
+                            <button onclick="checkAnswer(2, 'D', false, this)" class="q2-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">D. 送一份简历给小高</button>
+                        </div>
+                        <div id="q2-feedback" class="mt-3 pl-8 hidden"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="quiz-item border border-slate-100 bg-slate-50/50 p-5 rounded-xl">
+                        <h3 class="font-bold text-slate-800 text-base mb-3 flex items-start space-x-2">
+                            <span class="bg-brand-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs flex-shrink-0 mt-0.5">3</span>
+                            <span>小高是怎么回答的？</span>
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-8">
+                            <button onclick="checkAnswer(3, 'A', false, this)" class="q3-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">A. 他们的打印机也坏了</button>
+                            <button onclick="checkAnswer(3, 'B', true, this)" class="q3-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">B. 同意借用，让小文下来拿</button>
+                            <button onclick="checkAnswer(3, 'C', false, this)" class="q3-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">C. 稍后小高自己送上去</button>
+                            <button onclick="checkAnswer(3, 'D', false, this)" class="q3-opt text-left px-4 py-3 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium transition">D. 需要先请示经理</button>
+                        </div>
+                        <div id="q3-feedback" class="mt-3 pl-8 hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Page Navigation Buttons -->
+            <div class="flex justify-between items-center">
+                <button onclick="switchTab(1)" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium text-sm flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>返回场景导读</span>
+                </button>
+                <button onclick="switchTab(3)" class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-2.5 rounded-xl shadow-lg shadow-brand-500/20 flex items-center space-x-2 text-sm">
+                    <span>学习对话与生词</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 3: 对话与生词 -->
+        <section id="page-3" class="page-content hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Left Column: Line-by-Line Dialogue (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center pb-4 mb-4 border-b border-slate-100">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-lg flex items-center space-x-2">
+                                    <i class="fa-solid fa-comments text-brand-600"></i>
+                                    <span>对话文本与分句朗读</span>
+                                </h3>
+                                <p class="text-xs text-slate-500">点按声波图标可朗读该句示范发音</p>
+                            </div>
+                            
+                            <!-- Toggle View Controls -->
+                            <div class="flex space-x-2">
+                                <button onclick="togglePinyin()" id="pinyin-toggle-btn" class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 rounded-md hover:bg-slate-200 font-medium border border-slate-200 transition">
+                                    拼音: 显
+                                </button>
+                                <button onclick="toggleTrans()" id="trans-toggle-btn" class="px-2.5 py-1 text-xs bg-slate-100 text-slate-700 rounded-md hover:bg-slate-200 font-medium border border-slate-200 transition">
+                                    英文: 显
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat List Container -->
+                        <div class="space-y-4">
+                            <!-- Line 1: Xiao Wen -->
+                            <div class="flex items-start space-x-3 group">
+                                <img src="https://iili.io/ozf9kla.md.png" class="w-10 h-10 rounded-full border border-brand-500 flex-shrink-0 object-cover mt-1" alt="小文">
+                                <div class="flex-grow">
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-xs font-bold text-brand-700">小文</span>
+                                        <button onclick="speakTTS('我是广告部小文，是小高吗？')" class="w-7 h-7 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition" title="朗读此句">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div class="bg-brand-50/70 border border-brand-100 p-3.5 rounded-2xl rounded-tl-none">
+                                        <p class="pinyin-text text-xs text-brand-800 font-mono mb-0.5">Wǒ shì Guǎnggàobù Xiǎo Wén, shì Xiǎo Gāo ma?</p>
+                                        <p class="text-slate-900 text-base font-medium">我是广告部小文，是小高吗？</p>
+                                        <p class="trans-text text-xs text-slate-500 mt-1 italic">This is Xiao Wen from the Advertising Department. Is that Xiao Gao?</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Line 2: Xiao Gao -->
+                            <div class="flex items-start space-x-3 group flex-row-reverse space-x-reverse">
+                                <img src="https://iili.io/ozHwtdF.md.png" class="w-10 h-10 rounded-full border border-pinkcustom-500 flex-shrink-0 object-cover mt-1" alt="小高">
+                                <div class="flex-grow text-right">
+                                    <div class="flex items-center space-x-2 mb-1 justify-end">
+                                        <button onclick="speakTTS('小文，你好。设计出什么问题了吗？')" class="w-7 h-7 rounded-full bg-pinkcustom-50 hover:bg-pinkcustom-100 text-pinkcustom-600 flex items-center justify-center transition" title="朗读此句">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                        <span class="text-xs font-bold text-pinkcustom-600">小高</span>
+                                    </div>
+                                    <div class="bg-pinkcustom-50/70 border border-pinkcustom-100 p-3.5 rounded-2xl rounded-tr-none text-left">
+                                        <p class="pinyin-text text-xs text-pinkcustom-800 font-mono mb-0.5">Xiǎo Wén, nǐ hǎo. Shèjì chū shénme wèntí le ma?</p>
+                                        <p class="text-slate-900 text-base font-medium">小文，你好。<span class="text-pinkcustom-600 font-bold border-b border-pinkcustom-400">设计</span>出什么问题了吗？</p>
+                                        <p class="trans-text text-xs text-slate-500 mt-1 italic">Hi, Xiao Wen. Is there a problem with the design?</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Line 3: Xiao Wen -->
+                            <div class="flex items-start space-x-3 group">
+                                <img src="https://iili.io/ozf9kla.md.png" class="w-10 h-10 rounded-full border border-brand-500 flex-shrink-0 object-cover mt-1" alt="小文">
+                                <div class="flex-grow">
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-xs font-bold text-brand-700">小文</span>
+                                        <button onclick="speakTTS('不是。打印机让我们用坏了。能不能借用一下你们的？')" class="w-7 h-7 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition" title="朗读此句">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div class="bg-brand-50/70 border border-brand-100 p-3.5 rounded-2xl rounded-tl-none">
+                                        <p class="pinyin-text text-xs text-brand-800 font-mono mb-0.5">Bú shì. Dǎyìnjī ràng wǒmen yòng huài le. Néng bu néng jièyòng yíxià nǐmen de?</p>
+                                        <p class="text-slate-900 text-base font-medium">不是。打印机<span class="text-pinkcustom-600 font-bold border-b border-pinkcustom-400">让</span>我们用坏了。能不能借用一下你们的？</p>
+                                        <p class="trans-text text-xs text-slate-500 mt-1 italic">No. Our printer got broken by us. Could we borrow yours for a moment?</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Line 4: Xiao Gao -->
+                            <div class="flex items-start space-x-3 group flex-row-reverse space-x-reverse">
+                                <img src="https://iili.io/ozHwtdF.md.png" class="w-10 h-10 rounded-full border border-pinkcustom-500 flex-shrink-0 object-cover mt-1" alt="小高">
+                                <div class="flex-grow text-right">
+                                    <div class="flex items-center space-x-2 mb-1 justify-end">
+                                        <button onclick="speakTTS('可以，你下来拿吧。')" class="w-7 h-7 rounded-full bg-pinkcustom-50 hover:bg-pinkcustom-100 text-pinkcustom-600 flex items-center justify-center transition" title="朗读此句">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                        <span class="text-xs font-bold text-pinkcustom-600">小高</span>
+                                    </div>
+                                    <div class="bg-pinkcustom-50/70 border border-pinkcustom-100 p-3.5 rounded-2xl rounded-tr-none text-left">
+                                        <p class="pinyin-text text-xs text-pinkcustom-800 font-mono mb-0.5">Kěyǐ, nǐ xiàlái ná ba.</p>
+                                        <p class="text-slate-900 text-base font-medium">可以，你下来拿吧。</p>
+                                        <p class="trans-text text-xs text-slate-500 mt-1 italic">Sure, come downstairs and get it.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Line 5: Xiao Wen -->
+                            <div class="flex items-start space-x-3 group">
+                                <img src="https://iili.io/ozf9kla.md.png" class="w-10 h-10 rounded-full border border-brand-500 flex-shrink-0 object-cover mt-1" alt="小文">
+                                <div class="flex-grow">
+                                    <div class="flex items-center space-x-2 mb-1">
+                                        <span class="text-xs font-bold text-brand-700">小文</span>
+                                        <button onclick="speakTTS('好，那我马上下去。谢谢你！')" class="w-7 h-7 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-600 flex items-center justify-center transition" title="朗读此句">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
+                                    <div class="bg-brand-50/70 border border-brand-100 p-3.5 rounded-2xl rounded-tl-none">
+                                        <p class="pinyin-text text-xs text-brand-800 font-mono mb-0.5">Hǎo, nà wǒ mǎshàng xiàqù. Xièxie nǐ!</p>
+                                        <p class="text-slate-900 text-base font-medium">好，那我马上下去。谢谢你！</p>
+                                        <p class="trans-text text-xs text-slate-500 mt-1 italic">Okay, I'll come down right away. Thank you!</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Line 6: Xiao Gao -->
+                            <div class="flex items-start space-x-3 group flex-row-reverse space-x-reverse">
+                                <img src="https://iili.io/ozHwtdF.md.png" class="w-10 h-10 rounded-full border border-pinkcustom-500 flex-shrink-0 object-cover mt-1" alt="小高">
+                                <div class="flex-grow text-right">
+                                    <div class="flex items-center space-x-2 mb-1 justify-end">
+                                        <button onclick="speakTTS('不客气。')" class="w-7 h-7 rounded-full bg-pinkcustom-50 hover:bg-pinkcustom-100 text-pinkcustom-600 flex items-center justify-center transition" title="朗读此句">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                        <span class="text-xs font-bold text-pinkcustom-600">小高</span>
+                                    </div>
+                                    <div class="bg-pinkcustom-50/70 border border-pinkcustom-100 p-3.5 rounded-2xl rounded-tr-none text-left">
+                                        <p class="pinyin-text text-xs text-pinkcustom-800 font-mono mb-0.5">Bú kèqi.</p>
+                                        <p class="text-slate-900 text-base font-medium">不客气。</p>
+                                        <p class="trans-text text-xs text-slate-500 mt-1 italic">You're welcome.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Pink Vocabulary Section (5 cols) -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-pinkcustom-50/70 to-white rounded-2xl p-5 sm:p-6 shadow-sm border border-pinkcustom-100 flex flex-col justify-between">
+                    <div>
+                        <div class="pb-3 mb-4 border-b border-pinkcustom-200/60 flex justify-between items-center">
+                            <div>
+                                <h3 class="font-bold text-pinkcustom-600 text-lg flex items-center space-x-2">
+                                    <i class="fa-solid fa-book-bookmark"></i>
+                                    <span>生词学习 (Vocabulary)</span>
+                                </h3>
+                                <p class="text-xs text-pinkcustom-500">根据教材标注整理的关键商务词汇</p>
+                            </div>
+                            <span class="bg-pinkcustom-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">2 Words</span>
+                        </div>
+
+                        <!-- Vocabulary Cards Grid -->
+                        <div class="space-y-3">
+                            <!-- Vocab 1 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-pinkcustom-100 shadow-sm hover:shadow-md transition">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-baseline space-x-2">
+                                        <span class="text-lg font-bold text-slate-900">设计</span>
+                                        <span class="text-xs font-mono text-pinkcustom-500">shèjì</span>
+                                    </div>
+                                    <span class="text-[10px] bg-pinkcustom-100 text-pinkcustom-600 px-1.5 py-0.5 rounded font-semibold">[n.]</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">design</p>
+                                <p class="text-[11px] text-slate-400 mt-1 bg-slate-50 p-1.5 rounded border border-slate-100">例句：<span class="text-pinkcustom-600 font-semibold">设计</span>出什么问题了吗？</p>
+                            </div>
+
+                            <!-- Vocab 2 -->
+                            <div class="bg-white p-3.5 rounded-xl border border-pinkcustom-100 shadow-sm hover:shadow-md transition">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex items-baseline space-x-2">
+                                        <span class="text-lg font-bold text-slate-900">让</span>
+                                        <span class="text-xs font-mono text-pinkcustom-500">ràng</span>
+                                    </div>
+                                    <span class="text-[10px] bg-pinkcustom-100 text-pinkcustom-600 px-1.5 py-0.5 rounded font-semibold">[prep.]</span>
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">by (indicating passive voice)</p>
+                                <p class="text-[11px] text-slate-400 mt-1 bg-slate-50 p-1.5 rounded border border-slate-100">例句：打印机<span class="text-pinkcustom-600 font-semibold">让</span>我们用坏了。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Control Button Bar -->
+            <div class="flex justify-between items-center pt-2">
+                <button onclick="switchTab(2)" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 font-medium text-sm flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>返回听力理解</span>
+                </button>
+                <button onclick="switchTab(4)" class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-2.5 rounded-xl shadow-lg shadow-brand-500/20 flex items-center space-x-2 text-sm">
+                    <span>进入发音与朗读练习</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PAGE 4: 语音与朗读练习 -->
+        <section id="page-4" class="page-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center space-x-2">
+                        <i class="fa-solid fa-microphone-lines text-brand-600"></i>
+                        <span>发音与句子朗读练习 (Speech Practice & Shadowing)</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">可以进行标准音示范播放，并使用麦克风录音跟读评测。</p>
+                </div>
+
+                <!-- Practice Modes Grid -->
+                <div class="space-y-8">
+                    
+                    <!-- Section A: Vocabulary Pronunciation -->
+                    <div>
+                        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-pinkcustom-500"></span>
+                            <span>一、生词发音跟读 (Vocabulary Practice)</span>
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Word Item 1 -->
+                            <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col justify-between">
+                                <div class="flex justify-between items-center mb-3">
+                                    <div>
+                                        <span class="text-xl font-bold text-slate-900">设计</span>
+                                        <span class="text-xs font-mono text-pinkcustom-600 ml-2">shèjì</span>
+                                    </div>
+                                    <button onclick="speakTTS('设计')" class="w-8 h-8 rounded-full bg-white shadow-sm border border-slate-200 text-brand-600 hover:bg-brand-50 flex items-center justify-center transition" title="示范发音">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center space-x-2 pt-2 border-t border-slate-200/60">
+                                    <button onclick="startRecording('rec-word-1', 'score-word-1')" class="flex-1 py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-center space-x-1.5 transition">
+                                        <i class="fa-solid fa-microphone text-red-500"></i>
+                                        <span id="rec-word-1-txt">点击录音</span>
+                                    </button>
+                                    <div id="score-word-1" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded border border-emerald-200 hidden">96分 Great</div>
+                                </div>
+                            </div>
+
+                            <!-- Word Item 2 -->
+                            <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col justify-between">
+                                <div class="flex justify-between items-center mb-3">
+                                    <div>
+                                        <span class="text-xl font-bold text-slate-900">让</span>
+                                        <span class="text-xs font-mono text-pinkcustom-600 ml-2">ràng</span>
+                                    </div>
+                                    <button onclick="speakTTS('让')" class="w-8 h-8 rounded-full bg-white shadow-sm border border-slate-200 text-brand-600 hover:bg-brand-50 flex items-center justify-center transition" title="示范发音">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center space-x-2 pt-2 border-t border-slate-200/60">
+                                    <button onclick="startRecording('rec-word-2', 'score-word-2')" class="flex-1 py-1.5 px-3 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 flex items-center justify-center space-x-1.5 transition">
+                                        <i class="fa-solid fa-microphone text-red-500"></i>
+                                        <span id="rec-word-2-txt">点击录音</span>
+                                    </button>
+                                    <div id="score-word-2" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded border border-emerald-200 hidden">98分 Perfect</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section B: Key Sentence Shadowing -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <h3 class="text-base font-bold text-slate-800 mb-4 flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
+                            <span>二、重点句子影子跟读 (Sentence Shadowing)</span>
+                        </h3>
+
+                        <div class="space-y-4">
+                            <!-- Sentence 1 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-xs text-pinkcustom-600 font-mono mb-0.5">Xiǎo Wén, nǐ hǎo. Shèjì chū shénme wèntí le ma?</p>
+                                        <p class="text-base font-medium text-slate-900">“小文，你好。设计出什么问题了吗？”</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2 flex-shrink-0">
+                                        <button onclick="speakTTS('小文，你好。设计出什么问题了吗？')" class="px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-600 rounded-lg text-xs font-medium flex items-center space-x-1 transition">
+                                            <i class="fa-solid fa-play text-xs"></i>
+                                            <span>发音示范</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
+                                    <button onclick="startRecording('rec-sen-1', 'score-sen-1')" class="px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center space-x-2 transition">
+                                        <i class="fa-solid fa-microphone text-red-500"></i>
+                                        <span id="rec-sen-1-txt">开始朗读录音</span>
+                                    </button>
+                                    <div id="score-sen-1" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 hidden">
+                                        <i class="fa-solid fa-award mr-1"></i>评估得分：95分 (标准)
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sentence 2 -->
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div>
+                                        <p class="text-xs text-brand-600 font-mono mb-0.5">Bú shì. Dǎyìnjī ràng wǒmen yòng huài le. Néng bu néng jièyòng yíxià nǐmen de?</p>
+                                        <p class="text-base font-medium text-slate-900">“不是。打印机让我们用坏了。能不能借用一下你们的？”</p>
+                                    </div>
+                                    <div class="flex items-center space-x-2 flex-shrink-0">
+                                        <button onclick="speakTTS('不是。打印机让我们用坏了。能不能借用一下你们的？')" class="px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-600 rounded-lg text-xs font-medium flex items-center space-x-1 transition">
+                                            <i class="fa-solid fa-play text-xs"></i>
+                                            <span>发音示范</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
+                                    <button onclick="startRecording('rec-sen-2', 'score-sen-2')" class="px-4 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center space-x-2 transition">
+                                        <i class="fa-solid fa-microphone text-red-500"></i>
+                                        <span id="rec-sen-2-txt">开始朗读录音</span>
+                                    </button>
+                                    <div id="score-sen-2" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 hidden">
+                                        <i class="fa-solid fa-award mr-1"></i>评估得分：97分 (完美)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completion Card -->
+            <div class="bg-gradient-to-r from-brand-600 to-indigo-600 rounded-2xl p-6 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-2xl">
+                        🎉
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg">恭喜完成第6课《对话 2》学习！</h4>
+                        <p class="text-xs text-brand-100 mt-0.5">您已成功掌握了跨部门借用设备的对话、听力理解以及“让”字被动句重点生词。</p>
+                    </div>
+                </div>
+                <button onclick="switchTab(1)" class="bg-white text-brand-700 font-bold px-5 py-2.5 rounded-xl shadow hover:bg-brand-50 transition text-sm flex-shrink-0">
+                    重新学习此课
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Audio Player (Hidden helper) -->
+    <audio id="single-audio" class="hidden"></audio>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-400">
+        <p>商务汉语对话练习平台 &copy; 2026 Interactive Business Chinese Learning · 第6课 简历被谁拿走了 (对话 2)</p>
+    </footer>
+
+    <!-- Interactive JavaScript Code -->
+    <script>
+        // Global variables
+        let pinyinVisible = true;
+        let transVisible = true;
+
+        // Tab Switching Logic
+        function switchTab(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            });
+
+            // Show selected page
+            const activePage = document.getElementById(`page-${pageNum}`);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+                activePage.classList.add('block');
+            }
+
+            // Update Header Tab styling (Desktop)
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                if (idx + 1 === pageNum) {
+                    btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 text-brand-600 bg-brand-50';
+                } else {
+                    btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center space-x-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100';
+                }
+            });
+
+            // Update Mobile Tab styling
+            for (let i = 1; i <= 4; i++) {
+                const mobBtn = document.getElementById(`mob-tab-${i}`);
+                if (mobBtn) {
+                    if (i === pageNum) {
+                        mobBtn.className = 'flex-1 py-2 text-brand-600 bg-white font-semibold border-b-2 border-brand-600';
+                    } else {
+                        mobBtn.className = 'flex-1 py-2 text-slate-600';
+                    }
+                }
+            }
+
+            // Pause audio when switching
+            pauseAllAudio();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Pause all playing audio elements
+        function pauseAllAudio() {
+            const fullAudio = document.getElementById('full-audio');
+            const singleAudio = document.getElementById('single-audio');
+            if (fullAudio) fullAudio.pause();
+            if (singleAudio) singleAudio.pause();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        // Play Full Audio Function
+        function playFullAudio() {
+            const fullAudio = document.getElementById('full-audio');
+            if (fullAudio) {
+                fullAudio.currentTime = 0;
+                fullAudio.play();
+            }
+        }
+
+        // Play Single Line Audio
+        function playSingleAudio(url) {
+            pauseAllAudio();
+            const singleAudio = document.getElementById('single-audio');
+            if (singleAudio) {
+                singleAudio.src = url;
+                singleAudio.play().catch(e => console.log('Audio play blocked:', e));
+            }
+        }
+
+        // Quiz Answer Checking Logic
+        function checkAnswer(qNum, selectedOpt, isCorrect, btnElement) {
+            // Disable option buttons for this question
+            const options = document.querySelectorAll(`.q${qNum}-opt`);
+            options.forEach(opt => {
+                opt.disabled = true;
+                opt.classList.remove('hover:bg-slate-100');
+            });
+
+            const feedbackEl = document.getElementById(`q${qNum}-feedback`);
+            feedbackEl.classList.remove('hidden');
+
+            if (isCorrect) {
+                btnElement.className = 'q' + qNum + '-opt text-left px-4 py-3 rounded-lg border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-sm font-bold transition flex justify-between items-center';
+                btnElement.innerHTML += ' <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>';
+                
+                feedbackEl.className = 'mt-3 pl-8 text-xs font-semibold text-emerald-700 bg-emerald-50 p-2.5 rounded-lg border border-emerald-200 flex items-center space-x-2';
+                feedbackEl.innerHTML = '<i class="fa-solid fa-check"></i> <span>回答正确！录音明确提到对话细节。</span>';
+            } else {
+                btnElement.className = 'q' + qNum + '-opt text-left px-4 py-3 rounded-lg border-2 border-rose-400 bg-rose-50 text-rose-900 text-sm font-medium transition flex justify-between items-center';
+                btnElement.innerHTML += ' <i class="fa-solid fa-circle-xmark text-rose-500 text-base"></i>';
+
+                feedbackEl.className = 'mt-3 pl-8 text-xs font-semibold text-rose-700 bg-rose-50 p-2.5 rounded-lg border border-rose-200 flex items-center space-x-2';
+                feedbackEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> <span>回答错误，请重听录音尝试。</span>';
+            }
+        }
+
+        // Toggle Pinyin Visibility
+        function togglePinyin() {
+            pinyinVisible = !pinyinVisible;
+            const pinyinNodes = document.querySelectorAll('.pinyin-text');
+            const btn = document.getElementById('pinyin-toggle-btn');
+            
+            pinyinNodes.forEach(node => {
+                if (pinyinVisible) {
+                    node.classList.remove('hidden');
+                } else {
+                    node.classList.add('hidden');
+                }
+            });
+
+            btn.innerText = `拼音: ${pinyinVisible ? '显' : '隐'}`;
+        }
+
+        // Toggle Translation Visibility
+        function toggleTrans() {
+            transVisible = !transVisible;
+            const transNodes = document.querySelectorAll('.trans-text');
+            const btn = document.getElementById('trans-toggle-btn');
+
+            transNodes.forEach(node => {
+                if (transVisible) {
+                    node.classList.remove('hidden');
+                } else {
+                    node.classList.add('hidden');
+                }
+            });
+
+            btn.innerText = `英文: ${transVisible ? '显' : '隐'}`;
+        }
+
+        // Web Speech API / TTS Synthesis
+        function speakTTS(text) {
+            if ('speechSynthesis' in window) {
+                pauseAllAudio();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('您的浏览器暂不支持语音合成播放功能。');
+            }
+        }
+
+        // Simulated Recording & Scoring
+        function startRecording(btnId, scoreId) {
+            const txtEl = document.getElementById(`${btnId}-txt`);
+            const scoreEl = document.getElementById(scoreId);
+            
+            if (!txtEl) return;
+
+            // Start Recording UI state
+            txtEl.innerText = "录音中...";
+            txtEl.parentElement.classList.add('pulse-recording', 'bg-red-50', 'border-red-400');
+
+            setTimeout(() => {
+                // Stop Recording state
+                txtEl.innerText = "重新录音";
+                txtEl.parentElement.classList.remove('pulse-recording', 'bg-red-50', 'border-red-400');
+
+                // Reveal Score Badge
+                if (scoreEl) {
+                    scoreEl.classList.remove('hidden');
+                }
+            }, 2500);
+        }
+
+        // Ensure clean startup
+        window.onload = function() {
+            switchTab(1);
+        };
+    </script>
+</body>
+</html>
